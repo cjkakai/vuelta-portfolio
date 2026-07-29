@@ -2,24 +2,64 @@ const projects = [
   { title: 'Retail POS System', img: '/pos.svg', desc: 'A full-featured point-of-sale system built for a Nairobi-based retail chain with inventory tracking and sales reporting.' },
   { title: 'Business Management Dashboard', img: '/businessmgt.svg', desc: 'Internal dashboard for managing staff, tasks, and operations for a logistics company.' },
   { title: 'E-Commerce Web App', img: '/ecommerce.svg', desc: 'Custom online store with product management, cart, and M-Pesa payment integration.' },
+  { title: 'Five Star Driving School', img: '/FiveStar.png', desc: 'A professional website for a driving school in Kenya featuring course listings, scheduling, and contact information.', link: 'https://www.fivestardrivingschoolltd.co.ke/' },
+  { title: 'Automoto', img: '/Automoto.png', desc: 'An automotive platform for browsing and managing vehicle listings with a modern responsive interface.', link: 'https://automoto-nu.vercel.app/' },
+  { title: 'Beauty Shop', img: '/Cosmetics.png', desc: 'An e-commerce store for beauty and cosmetic products with a clean shopping experience.', link: 'https://ecommerce-beauty-shop.vercel.app/' },
+  { title: 'Vuelta Tech', img: '/Vuelta.png', desc: 'The official Vuelta Technologies website — showcasing our services, portfolio, and tech solutions for businesses across Kenya.', link: 'https://www.vueltatech.co.ke/' },
 ]
 
+const Card = ({ p }) => {
+  const inner = (
+    <>
+      <div className="bg-gray-100 h-48 overflow-hidden relative">
+        <img src={p.img} alt={p.title} className="h-full w-full object-cover" />
+        {p.link && (
+          <span className="absolute top-3 right-3 bg-white rounded-full p-1.5 shadow">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </span>
+        )}
+      </div>
+      <div className="p-6">
+        <h3 className="text-lg font-semibold text-black mb-2">{p.title}</h3>
+        <p className="text-[#4c4c4c] text-sm leading-relaxed">{p.desc}</p>
+      </div>
+    </>
+  )
+  return p.link
+    ? <a href={p.link} target="_blank" rel="noopener noreferrer" className="rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-md transition-shadow block h-full">{inner}</a>
+    : <div className="rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-md transition-shadow h-full">{inner}</div>
+}
+
 const Projects = () => (
-  <section id="projects" className="py-20 px-6 bg-white">
+  <section id="projects" className="py-20 px-6 bg-white overflow-hidden">
     <div className="max-w-[1140px] mx-auto">
       <h2 className="text-3xl md:text-4xl font-bold text-black text-center mb-12">Our Projects</h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {projects.map((p) => (
-          <div key={p.title} className="rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-md transition-shadow">
-            <div className="bg-gray-100 h-48 flex items-center justify-center overflow-hidden">
-              <img src={p.img} alt={p.title} className="h-full w-full object-cover" />
+
+      <style>{`
+        @keyframes projectsLoop {
+          0%   { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .projects-track {
+          display: flex;
+          width: max-content;
+          animation: projectsLoop 18s linear infinite;
+        }
+        .projects-track:hover {
+          animation-play-state: paused;
+        }
+      `}</style>
+
+      <div className="projects-track gap-6 items-stretch">
+        {[...Array(2)].flatMap((_, set) =>
+          projects.map((p, i) => (
+            <div key={`${set}-${i}`} className="flex-shrink-0 w-[360px]">
+              <Card p={p} />
             </div>
-            <div className="p-6">
-              <h3 className="text-lg font-semibold text-black mb-2">{p.title}</h3>
-              <p className="text-[#4c4c4c] text-sm leading-relaxed">{p.desc}</p>
-            </div>
-          </div>
-        ))}
+          ))
+        )}
       </div>
     </div>
   </section>
