@@ -38,6 +38,33 @@ const Stars = ({ count }) => (
   </div>
 )
 
+const TestimonialCard = ({ t }) => (
+  <div className="bg-white/5 border border-white/10 rounded-2xl p-8 flex flex-col justify-between gap-6 h-full">
+    <div>
+      <span className="text-xs font-semibold uppercase tracking-widest text-[#41FF9E] bg-[#41FF9E]/10 px-3 py-1 rounded-full">{t.tag}</span>
+      <Stars count={t.rating} />
+      <p className="text-gray-300 text-sm leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
+    </div>
+    <div className="flex items-end justify-between gap-4">
+      <div className="min-w-0">
+        <p className="text-white font-semibold text-sm">{t.name}</p>
+        <p className="text-gray-500 text-xs mt-0.5 leading-snug">{t.role}</p>
+      </div>
+      <a
+        href={t.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex-shrink-0 flex items-center gap-1.5 text-xs text-[#41FF9E] border border-[#41FF9E]/40 px-3 py-1.5 rounded-full hover:bg-[#41FF9E] hover:text-black transition-all duration-300"
+      >
+        View Project
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+        </svg>
+      </a>
+    </div>
+  </div>
+)
+
 const Testimonials = () => {
   const [emblaRef] = useEmblaCarousel(
     { loop: true, align: 'start', dragFree: true },
@@ -53,32 +80,19 @@ const Testimonials = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-white">Customer Reviews</h2>
         </div>
 
-        <div className="overflow-hidden" ref={emblaRef}>
-          <div className="flex gap-6">
+        {/* Mobile: stacked */}
+        <div className="flex flex-col gap-6 md:hidden">
+          {testimonials.map((t, i) => (
+            <TestimonialCard key={i} t={t} />
+          ))}
+        </div>
+
+        {/* Desktop: embla carousel */}
+        <div className="hidden md:block overflow-hidden" ref={emblaRef}>
+          <div className="flex gap-6 items-stretch">
             {testimonials.map((t, i) => (
-              <div key={i} className="flex-none w-[360px] bg-white/5 border border-white/10 rounded-2xl p-8 flex flex-col justify-between gap-6">
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-widest text-[#41FF9E] bg-[#41FF9E]/10 px-3 py-1 rounded-full">{t.tag}</span>
-                  <Stars count={t.rating} />
-                  <p className="text-gray-300 text-sm leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
-                </div>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-white font-semibold text-sm">{t.name}</p>
-                    <p className="text-gray-500 text-xs mt-0.5">{t.role}</p>
-                  </div>
-                  <a
-                    href={t.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-xs text-[#41FF9E] border border-[#41FF9E]/40 px-3 py-1.5 rounded-full hover:bg-[#41FF9E] hover:text-black transition-all duration-300"
-                  >
-                    View Project
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
-                  </a>
-                </div>
+              <div key={i} className="flex-none w-[360px] h-full">
+                <TestimonialCard t={t} />
               </div>
             ))}
           </div>

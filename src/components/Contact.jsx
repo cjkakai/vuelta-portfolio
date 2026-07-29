@@ -4,7 +4,7 @@ const Contact = () => (
       <div className="bg-white rounded-3xl px-8 md:px-14 py-14 border border-gray-900 shadow-2xl">
 
         <div className="mb-10">
-          <p className="text-sm font-semibold uppercase tracking-widest mb-3 text-[#41FF9E]" style={{color:'#16a34a'}}>Get In Touch</p>
+          <p className="text-sm font-semibold uppercase tracking-widest mb-3 text-[#41FF9E]">Get In Touch</p>
           <h2 className="text-3xl md:text-4xl font-bold text-black">Let's Build Something</h2>
           <p className="text-gray-500 text-sm mt-3 max-w-md">Have a project in mind? Reach out and let's talk about how we can help your business grow.</p>
         </div>
@@ -18,7 +18,7 @@ const Contact = () => (
               .contact-input { color: #111; background: #fff; border: 1px solid #111; }
               .contact-input:focus { border-color: #41FF9E; background: #fff; box-shadow: 0 0 0 3px rgba(65,255,158,0.15); outline: none; }
             `}</style>
-            <div className="flex gap-4">
+            <div className="flex flex-col sm:flex-row gap-4">
               <input type="text" name="name" placeholder="Your Name" className="contact-input flex-1 rounded-xl px-4 py-3 text-sm transition-all duration-200" />
               <input type="email" name="email" placeholder="Your Email" className="contact-input flex-1 rounded-xl px-4 py-3 text-sm transition-all duration-200" />
             </div>

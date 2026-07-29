@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const cards = [
   { img: '/service1.svg', bg: '#D3FEE8' },
@@ -11,18 +11,21 @@ const Services = () => {
   const [current, setCurrent] = useState(0)
   const [stage, setStage] = useState('visible') // 'visible' | 'exit' | 'enter'
 
+  const timeoutRef = useRef(null)
+
   useEffect(() => {
     const interval = setInterval(() => {
-      // slide current card out to the right
       setStage('exit')
-      setTimeout(() => {
+      timeoutRef.current = setTimeout(() => {
         setCurrent((prev) => (prev + 1) % cards.length)
-        // position next card off-screen left, then slide in
         setStage('enter')
-        setTimeout(() => setStage('visible'), 50)
+        timeoutRef.current = setTimeout(() => setStage('visible'), 50)
       }, 500)
     }, 3000)
-    return () => clearInterval(interval)
+    return () => {
+      clearInterval(interval)
+      clearTimeout(timeoutRef.current)
+    }
   }, [])
 
   const getTransform = () => {
@@ -35,11 +38,11 @@ const Services = () => {
     stage === 'enter' ? 'none' : 'transform 2s cubic-bezier(0.4,0,0.2,1), opacity 0.55s ease'
 
   return (
-    <section id="services" className="bg-black h-screen w-full flex items-center overflow-hidden relative">
-      <div className="w-full max-w-[1140px] mx-auto px-6 flex flex-col md:flex-row items-center h-full">
+    <section id="services" className="bg-black w-full overflow-hidden relative min-h-[500px] md:h-screen flex items-center">
 
-        {/* Left – Text */}
-        <div className="w-full md:w-1/2 flex flex-col justify-center gap-6 py-16 z-10">
+      {/* Left – Text, constrained to max-width */}
+      <div className="w-full max-w-[1140px] mx-auto px-6 relative z-10">
+        <div className="w-full md:w-1/2 flex flex-col justify-center gap-6 py-16">
           <p className="text-[#41FF9E] text-sm font-semibold uppercase tracking-widest">What We Do</p>
           <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight">Our Services</h2>
           <p className="text-gray-400 text-[15px] leading-relaxed max-w-md">
@@ -54,20 +57,18 @@ const Services = () => {
             ))}
           </ul>
           <a href="#contact">
-            <button className="mt-2 border border-[#41FF9E] text-[#41FF9E] px-6 py-3 rounded-full text-sm font-semibold hover:bg-[#41FF9E] hover:text-black transition-all duration-300">
+            <button className="mt-2 w-fit border border-[#41FF9E] text-[#41FF9E] px-6 py-3 rounded-full text-sm font-semibold hover:bg-[#41FF9E] hover:text-black transition-all duration-300">
               Learn More
             </button>
           </a>
         </div>
-
       </div>
 
-      {/* Right – full height card bleeding to right edge */}
+      {/* Right – bleeds to viewport edge, hidden on mobile */}
       <div
-        className="absolute top-0 right-0 h-full w-1/2 overflow-hidden flex items-center justify-center transition-colors duration-700"
+        className="hidden md:flex absolute top-0 right-0 h-full w-1/2 overflow-hidden items-center justify-center transition-colors duration-700"
         style={{ backgroundColor: cards[current].bg }}
       >
-        {/* Curved left edge */}
         <svg
           className="absolute left-0 top-0 h-full w-16 z-10"
           viewBox="0 0 64 800"

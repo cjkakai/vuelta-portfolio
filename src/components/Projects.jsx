@@ -1,11 +1,11 @@
 const projects = [
   { title: 'Retail POS System', img: '/pos.svg', desc: 'A full-featured point-of-sale system built for a Nairobi-based retail chain with inventory tracking and sales reporting.' },
   { title: 'Business Management Dashboard', img: '/businessmgt.svg', desc: 'Internal dashboard for managing staff, tasks, and operations for a logistics company.' },
-  { title: 'E-Commerce Web App', img: '/ecommerce.svg', desc: 'Custom online store with product management, cart, and M-Pesa payment integration.' },
-  { title: 'Five Star Driving School', img: '/FiveStar.png', desc: 'A professional website for a driving school in Kenya featuring course listings, scheduling, and contact information.', link: 'https://www.fivestardrivingschoolltd.co.ke/' },
-  { title: 'Automoto', img: '/Automoto.png', desc: 'An automotive platform for browsing and managing vehicle listings with a modern responsive interface.', link: 'https://automoto-nu.vercel.app/' },
-  { title: 'Beauty Shop', img: '/Cosmetics.png', desc: 'An e-commerce store for beauty and cosmetic products with a clean shopping experience.', link: 'https://ecommerce-beauty-shop.vercel.app/' },
-  { title: 'Vuelta Tech', img: '/Vuelta.png', desc: 'The official Vuelta Technologies website — showcasing our services, portfolio, and tech solutions for businesses across Kenya.', link: 'https://www.vueltatech.co.ke/' },
+  { title: 'E-Commerce Web App', img: '/ecommerce.webp', desc: 'Custom online store with product management, cart, and M-Pesa payment integration.' },
+  { title: 'Five Star Driving School', img: '/FiveStar.webp', desc: 'A professional website for a driving school in Kenya featuring course listings, scheduling, and contact information.', link: 'https://www.fivestardrivingschoolltd.co.ke/' },
+  { title: 'Automoto', img: '/Automoto.webp', desc: 'An automotive platform for browsing and managing vehicle listings with a modern responsive interface.', link: 'https://automoto-nu.vercel.app/' },
+  { title: 'Beauty Shop', img: '/Cosmetics.webp', desc: 'An e-commerce store for beauty and cosmetic products with a clean shopping experience.', link: 'https://ecommerce-beauty-shop.vercel.app/' },
+  { title: 'Vuelta Tech', img: '/Vuelta.webp', desc: 'The official Vuelta Technologies website — showcasing our services, portfolio, and tech solutions for businesses across Kenya.', link: 'https://www.vueltatech.co.ke/' },
 ]
 
 const Card = ({ p }) => {
@@ -37,30 +37,41 @@ const Projects = () => (
     <div className="max-w-[1140px] mx-auto">
       <h2 className="text-3xl md:text-4xl font-bold text-black text-center mb-12">Our Projects</h2>
 
-      <style>{`
-        @keyframes projectsLoop {
-          0%   { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .projects-track {
-          display: flex;
-          width: max-content;
-          animation: projectsLoop 18s linear infinite;
-        }
-        .projects-track:hover {
-          animation-play-state: paused;
-        }
-      `}</style>
-
-      <div className="projects-track gap-6 items-stretch">
-        {[...Array(2)].flatMap((_, set) =>
-          projects.map((p, i) => (
-            <div key={`${set}-${i}`} className="flex-shrink-0 w-[360px]">
-              <Card p={p} />
-            </div>
-          ))
-        )}
+      {/* Mobile: grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:hidden">
+        {projects.map((p, i) => (
+          <Card key={i} p={p} />
+        ))}
       </div>
+
+      {/* Desktop: carousel */}
+      <div className="hidden md:block">
+        <style>{`
+          @keyframes projectsLoop {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+          }
+          .projects-track {
+            display: flex;
+            gap: 24px;
+            width: max-content;
+            animation: projectsLoop 18s linear infinite;
+          }
+          .projects-track:hover {
+            animation-play-state: paused;
+          }
+        `}</style>
+        <div className="projects-track items-stretch">
+          {[...Array(2)].flatMap((_, set) =>
+            projects.map((p, i) => (
+              <div key={`${set}-${i}`} className="flex-shrink-0 w-[360px]">
+                <Card p={p} />
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+
     </div>
   </section>
 )
