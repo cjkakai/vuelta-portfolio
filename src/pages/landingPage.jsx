@@ -72,16 +72,19 @@ const LandingPage = () => {
           <img
             src="/img1coding.webp"
             alt="Development showcase"
+            fetchpriority="high"
             className="w-full md:w-[240px] h-[220px] object-cover rounded-[20px]"
           />
           <img
             src="/img2coding.webp"
             alt="Project example"
+            fetchpriority="high"
             className="w-full md:w-[360px] h-[220px] object-cover rounded-[20px]"
           />
           <img
             src="/img3coding.webp"
             alt="Team collaboration"
+            loading="lazy"
             className="w-full md:w-[220px] h-[220px] object-cover rounded-[20px]"
           />
         </div>

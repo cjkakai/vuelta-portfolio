@@ -80,18 +80,11 @@ const Testimonials = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-white">Customer Reviews</h2>
         </div>
 
-        {/* Mobile: stacked */}
-        <div className="flex flex-col gap-6 md:hidden">
-          {testimonials.map((t, i) => (
-            <TestimonialCard key={i} t={t} />
-          ))}
-        </div>
-
-        {/* Desktop: embla carousel */}
-        <div className="hidden md:block overflow-hidden" ref={emblaRef}>
+        {/* Carousel – all screen sizes */}
+        <div className="overflow-hidden" ref={emblaRef}>
           <div className="flex gap-6 items-stretch">
             {testimonials.map((t, i) => (
-              <div key={i} className="flex-none w-[360px] h-full">
+              <div key={i} className="flex-none w-[85vw] sm:w-[360px] h-full">
                 <TestimonialCard t={t} />
               </div>
             ))}

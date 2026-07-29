@@ -12,7 +12,7 @@ const Card = ({ p }) => {
   const inner = (
     <>
       <div className="bg-gray-100 h-48 overflow-hidden relative">
-        <img src={p.img} alt={p.title} className="h-full w-full object-cover" />
+        <img src={p.img} alt={p.title} loading="lazy" className="h-full w-full object-cover" />
         {p.link && (
           <span className="absolute top-3 right-3 bg-white rounded-full p-1.5 shadow">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">

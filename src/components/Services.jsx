@@ -85,7 +85,7 @@ const Services = () => {
             transition: getTransition(),
           }}
         >
-          <img src={cards[current].img} alt="Service" className="h-full w-full object-contain" />
+          <img src={cards[current].img} alt="Service" loading={current === 0 ? 'eager' : 'lazy'} className="h-full w-full object-contain" />
         </div>
       </div>
 
