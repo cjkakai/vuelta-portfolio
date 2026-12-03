@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# AI development tools
+.agents/
+.taste-skill/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

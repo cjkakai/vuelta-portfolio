@@ -54,7 +54,7 @@ const TestimonialCard = ({ t }) => (
         href={t.link}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex-shrink-0 flex items-center gap-1.5 text-xs text-[#41FF9E] border border-[#41FF9E]/40 px-3 py-1.5 rounded-full hover:bg-[#41FF9E] hover:text-black transition-all duration-300"
+        className="flex-shrink-0 flex items-center gap-1.5 text-xs text-[#41FF9E] border border-[#41FF9E]/40 px-3 py-1.5 rounded-full hover:bg-[#41FF9E] hover:text-black active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#41FF9E]"
       >
         View Project
         <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">

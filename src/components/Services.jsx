@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 
 const cards = [
-  { img: '/service1.svg', bg: '#D3FEE8' },
-  { img: '/service2.svg', bg: '#C5E7FF' },
-  { img: '/service3.svg', bg: '#C5E7FF' },
-  { img: '/service4.svg', bg: '#D3FEE8' },
+  { img: '/service1.svg', bg: '#D3FEE8', alt: 'Website development illustration' },
+  { img: '/service2.svg', bg: '#C5E7FF', alt: 'Web application development illustration' },
+  { img: '/service3.svg', bg: '#C5E7FF', alt: 'POS and inventory system illustration' },
+  { img: '/service4.svg', bg: '#D3FEE8', alt: 'Internal business systems illustration' },
 ]
 
 const Services = () => {
@@ -56,8 +56,8 @@ const Services = () => {
               </li>
             ))}
           </ul>
-          <a href="#contact">
-            <button className="mt-2 w-fit border border-[#41FF9E] text-[#41FF9E] px-6 py-3 rounded-full text-sm font-semibold hover:bg-[#41FF9E] hover:text-black transition-all duration-300">
+          <a href="#contact" className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#41FF9E] rounded-full">
+            <button className="mt-2 w-fit border border-[#41FF9E] text-[#41FF9E] px-6 py-3 rounded-full text-sm font-semibold hover:bg-[#41FF9E] hover:text-black active:scale-95 transition-all duration-200">
               Learn More
             </button>
           </a>
@@ -85,7 +85,7 @@ const Services = () => {
             transition: getTransition(),
           }}
         >
-          <img src={cards[current].img} alt="Service" loading={current === 0 ? 'eager' : 'lazy'} className="h-full w-full object-contain" />
+          <img src={cards[current].img} alt={cards[current].alt} loading={current === 0 ? 'eager' : 'lazy'} className="h-full w-full object-contain" />
         </div>
       </div>
 

@@ -11,11 +11,17 @@ const projects = [
 const Card = ({ p }) => {
   const inner = (
     <>
+      {/* Photo with zoom on hover via group */}
       <div className="bg-gray-100 h-48 overflow-hidden relative">
-        <img src={p.img} alt={p.title} loading="lazy" className="h-full w-full object-cover" />
+        <img
+          src={p.img}
+          alt={p.title}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+        />
         {p.link && (
           <span className="absolute top-3 right-3 bg-white rounded-full p-1.5 shadow">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
             </svg>
           </span>
@@ -27,9 +33,26 @@ const Card = ({ p }) => {
       </div>
     </>
   )
+
+  const sharedCardClass =
+    'group rounded-2xl border border-gray-100 shadow-sm overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md h-full'
+
   return p.link
-    ? <a href={p.link} target="_blank" rel="noopener noreferrer" className="rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-md transition-shadow block h-full">{inner}</a>
-    : <div className="rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-md transition-shadow h-full">{inner}</div>
+    ? (
+      <a
+        href={p.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${sharedCardClass} block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#41FF9E]`}
+      >
+        {inner}
+      </a>
+    )
+    : (
+      <div className={sharedCardClass}>
+        {inner}
+      </div>
+    )
 }
 
 const Projects = () => (
@@ -44,7 +67,7 @@ const Projects = () => (
         ))}
       </div>
 
-      {/* Desktop: carousel */}
+      {/* Desktop: looping carousel — pauses on hover */}
       <div className="hidden md:block">
         <style>{`
           @keyframes projectsLoop {

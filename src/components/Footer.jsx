@@ -13,7 +13,7 @@ const Footer = () => (
             Custom websites, web apps, POS systems, and internal business tools — built for businesses in Kenya.
           </p>
           {/* CTA */}
-          <a href="#contact" className="inline-block mt-6 bg-[#41FF9E] text-black px-6 py-3 rounded-full text-sm font-semibold hover:bg-[#41FF9E]/80 transition-all duration-300">
+          <a href="#contact" className="inline-block mt-6 bg-[#41FF9E] text-black px-6 py-3 rounded-full text-sm font-semibold hover:bg-[#41FF9E]/80 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-black">
             Start a Project
           </a>
         </div>
